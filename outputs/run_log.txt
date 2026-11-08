@@ -1,0 +1,195 @@
+Veri: /Users/mervegulmemis/Desktop/home-credit-default-risk
+Çıktı: /Users/mervegulmemis/Desktop/Bitirme Projesi/outputs
+Örneklem: tümü · hızlı mod: False · önbellek: True
+▶ Tablolar yükleniyor …
+  ✓ Tablolar yükleniyor (8.1 sn)
+application_train: (307511, 28)  bureau: (1716428, 11)  previous_application: (1670214, 10)
+Temerrüt oranı (TARGET=1): 0.0807
+▶ Müşteri tablosu (özellik mühendisliği) …
+  ✓ Müşteri tablosu (özellik mühendisliği) (5.1 sn)
+Müşteri tablosu: (307511, 59)  ·  bureau kaydı olan: 85.7%  ·  önceki başvurusu olan: 94.6%
+Aday: 45  →  seçilen aktif özellik: 40
+               feature                 label  missing  dominant_share                                    reason correlated_with  abs_spearman
+       AMT_GOODS_PRICE            Mal bedeli 0.000904        0.084698                        Spearman |r| > 0.9      AMT_CREDIT      0.984664
+    EMPLOYED_AGE_RATIO         Çalışma / yaş 0.000000        0.180078                        Spearman |r| > 0.9  EMPLOYED_YEARS      0.981157
+    BUREAU_OVERDUE_SUM Güncel gecikme tutarı 0.000000        0.989158 neredeyse sabit (en sık değer payı 98.9%)                           NaN
+BUREAU_DAY_OVERDUE_MAX    Maks. gecikme günü 0.000000        0.988953 neredeyse sabit (en sık değer payı 98.9%)                           NaN
+    BUREAU_PROLONG_SUM   Kredi uzatma sayısı 0.000000        0.972333 neredeyse sabit (en sık değer payı 97.2%)                           NaN
+X: (307511, 40)  ·  log1p uygulanan: 26 sütun  ·  kırpılan hücre payı: 0.0224%
+          blok  özellik sayısı    λ1  ağırlık 1/√λ1
+       Başvuru              20 3.395          0.543
+        Bureau              11 4.648          0.464
+Önceki başvuru               9 3.189          0.560
+d = 22 bileşen  →  açıklanan varyans 0.911
+▶ AE mimari (32,), d=22 …
+  ✓ AE mimari (32,), d=22 (24.2 sn)
+▶ AE mimari (64, 32), d=22 …
+  ✓ AE mimari (64, 32), d=22 (172.7 sn)
+▶ AE mimari (128, 64), d=22 …
+  ✓ AE mimari (128, 64), d=22 (252.9 sn)
+   hidden  val_mse  epochs    seconds  n_params
+    (32,) 0.022827      49  24.038240      4094
+ (64, 32) 0.008492     200 172.534843     10878
+(128, 64) 0.005678     200 252.762107     29886
+Seçilen mimari: 40 → 128 → 64 → 22 → 64 → 128 → 40
+▶ Boyut taraması d=2 …
+  ✓ Boyut taraması d=2 (224.6 sn)
+▶ Boyut taraması d=4 …
+  ✓ Boyut taraması d=4 (246.3 sn)
+▶ Boyut taraması d=6 …
+  ✓ Boyut taraması d=6 (248.4 sn)
+▶ Boyut taraması d=8 …
+  ✓ Boyut taraması d=8 (251.1 sn)
+▶ Boyut taraması d=10 …
+  ✓ Boyut taraması d=10 (257.5 sn)
+▶ Boyut taraması d=12 …
+  ✓ Boyut taraması d=12 (276.5 sn)
+▶ Boyut taraması d=16 …
+  ✓ Boyut taraması d=16 (250.7 sn)
+▶ Boyut taraması d=20 …
+  ✓ Boyut taraması d=20 (255.8 sn)
+▶ Boyut taraması d=22 …
+  ✓ Boyut taraması d=22 (236.9 sn)
+ d  pca_mse  ae_mse  linear_ae_mse  ae_epochs  ae_seconds  ae_vs_pca_pct
+ 2   0.2158  0.1614         0.2158        186    219.9820       -25.2158
+ 4   0.1709  0.1046         0.1710        200    242.8542       -38.8103
+ 6   0.1383  0.0788         0.1384        200    242.7200       -43.0318
+ 8   0.1157  0.0581         0.1158        200    245.0259       -49.7834
+10   0.0975  0.0435         0.0976        200    249.2010       -55.3438
+12   0.0813  0.0304         0.0813        200    270.4348       -62.5770
+16   0.0535  0.0172         0.0541        200    246.4337       -67.9271
+20   0.0325  0.0090         0.0326        200    247.6671       -72.2773
+22   0.0244  0.0059         0.0244        180    226.4733       -75.8680
+▶ Nihai Autoencoder (tüm veri) …
+  ✓ Nihai Autoencoder (tüm veri) (276.9 sn)
+▶ k taraması — Ham K-Means …
+  ✓ k taraması — Ham K-Means (172.3 sn)
+▶ k taraması — PCA + K-Means …
+  ✓ k taraması — PCA + K-Means (76.7 sn)
+▶ k taraması — AE + K-Means …
+  ✓ k taraması — AE + K-Means (44.7 sn)
+ k  raw_sil_rank  raw_db_rank  raw_min_share  raw_elbow  pca_sil_rank  pca_db_rank  pca_min_share  pca_elbow  ae_sil_rank  ae_db_rank  ae_min_share  ae_elbow  mean_rank  eligible
+ 2           1.0         11.0          0.380          6           1.0         11.0          0.380          6          1.0         1.0         0.144         6      4.333     False
+ 3           2.0         10.0          0.318          6           2.0         10.0          0.318          6          2.0         2.0         0.143         6      4.667      True
+ 4           6.0          8.0          0.226          6           5.0          8.0          0.225          6          3.0         6.0         0.143         6      6.000      True
+ 5           3.0          9.0          0.151          6           3.0          9.0          0.161          6          5.0         7.0         0.143         6      6.000      True
+ 6           4.0          5.0          0.138          6           4.0          7.0          0.138          6          4.0         3.0         0.088         6      4.500      True
+ 7           5.0          1.0          0.077          6           6.0          3.0          0.076          6          6.0         8.0         0.083         6      4.833      True
+ 8           7.0          7.0          0.064          6           7.0          2.0          0.072          6          7.0         4.0         0.083         6      5.667      True
+ 9           9.0          6.0          0.062          6           8.0          1.0          0.067          6          8.0         9.0         0.060         6      6.833     False
+10           8.0          2.0          0.071          6           9.0          4.0          0.070          6         11.0        11.0         0.038         6      7.500     False
+11          10.0          4.0          0.056          6          10.0          6.0          0.057          6         10.0        10.0         0.039         6      8.333     False
+12          11.0          3.0          0.052          6          11.0          5.0          0.053          6          9.0         5.0         0.018         6      7.333     False
+Otomatik kural: k = 6  ·  kullanılan k = 6
+PCA + K-Means   segment büyüklükleri: [62526, 58245, 51935, 47859, 44606, 42340]  (8.3 sn)
+Ham K-Means     segment büyüklükleri: [62595, 58368, 52109, 45570, 46425, 42444]  (12.1 sn)
+AE + K-Means    segment büyüklükleri: [49812, 71950, 26946, 44028, 65682, 49093]  (278.7 sn)
+                               raw        pca         ae
+silhouette_ortak             0.067      0.067      0.046
+silhouette_sd_ortak          0.001      0.001      0.001
+davies_bouldin_ortak         2.845      2.846      3.678
+calinski_harabasz_ortak  16230.809  16210.700  12075.394
+silhouette_kendi             0.067      0.073      0.136
+silhouette_sd_kendi          0.001      0.001      0.002
+davies_bouldin_kendi         2.845      2.708      2.145
+calinski_harabasz_kendi  16230.809  18073.636  39400.023
+▶ Bootstrap AUC güven aralıkları …
+  ✓ Bootstrap AUC güven aralıkları (84.3 sn)
+▶ Gözetimli referans (lojistik regresyon) …
+  ✓ Gözetimli referans (lojistik regresyon) (5.2 sn)
+          auc                                    auc_ci      gini max_min_ratio  top_lift cramers_v auc_share_of_supervised
+raw  0.571818  (0.5682722805948761, 0.5750207611405233)  0.143636      2.277175  1.255296  0.075199                0.295366
+pca  0.572994   (0.5694467874254067, 0.576097987689778)  0.145987      2.369724  1.252976  0.076789                  0.3002
+ae   0.571283   (0.5674805870748515, 0.574478342344341)  0.142566      2.493897  1.373449  0.072023                0.293165
+Eşli bootstrap AUC farkları: {'raw-pca': (-0.0012, (-0.0022, -0.0002)), 'raw-ae': (0.0006, (-0.0029, 0.0041)), 'pca-ae': (0.0017, (-0.0016, 0.0053))}
+Lojistik regresyon (gözetimli tavan) AUC = 0.7431
+▶ Kararlılık — Ham K-Means (10 tekrar) …
+    tekrar 1/10: ARI=0.975 (9 sn)
+    tekrar 2/10: ARI=0.962 (9 sn)
+    tekrar 3/10: ARI=0.967 (9 sn)
+    tekrar 4/10: ARI=0.963 (9 sn)
+    tekrar 5/10: ARI=0.963 (7 sn)
+    tekrar 6/10: ARI=0.975 (8 sn)
+    tekrar 7/10: ARI=0.950 (9 sn)
+    tekrar 8/10: ARI=0.955 (9 sn)
+    tekrar 9/10: ARI=0.966 (9 sn)
+    tekrar 10/10: ARI=0.965 (9 sn)
+  ✓ Kararlılık — Ham K-Means (10 tekrar) (85.4 sn)
+▶ Kararlılık — PCA + K-Means (10 tekrar) …
+    tekrar 1/10: ARI=0.973 (5 sn)
+    tekrar 2/10: ARI=0.953 (6 sn)
+    tekrar 3/10: ARI=0.968 (6 sn)
+    tekrar 4/10: ARI=0.962 (5 sn)
+    tekrar 5/10: ARI=0.962 (6 sn)
+    tekrar 6/10: ARI=0.976 (6 sn)
+    tekrar 7/10: ARI=0.943 (5 sn)
+    tekrar 8/10: ARI=0.956 (5 sn)
+    tekrar 9/10: ARI=0.964 (5 sn)
+    tekrar 10/10: ARI=0.964 (4 sn)
+  ✓ Kararlılık — PCA + K-Means (10 tekrar) (52.0 sn)
+▶ Kararlılık — AE + K-Means (10 tekrar) …
+    tekrar 1/10: ARI=0.489 (544 sn)
+    tekrar 2/10: ARI=0.755 (539 sn)
+    tekrar 3/10: ARI=0.615 (541 sn)
+    tekrar 4/10: ARI=0.500 (550 sn)
+    tekrar 5/10: ARI=0.193 (545 sn)
+    tekrar 6/10: ARI=0.491 (537 sn)
+    tekrar 7/10: ARI=0.247 (551 sn)
+    tekrar 8/10: ARI=0.532 (544 sn)
+    tekrar 9/10: ARI=0.767 (552 sn)
+    tekrar 10/10: ARI=0.419 (461 sn)
+  ✓ Kararlılık — AE + K-Means (10 tekrar) (5362.9 sn)
+         mean    std    min    max
+method                            
+ae      0.501  0.187  0.193  0.767
+pca     0.962  0.010  0.943  0.976
+raw     0.964  0.008  0.950  0.975
+Yöntemler arası ARI:
+        pca   raw     ae
+pca  1.000  0.96  0.302
+raw  0.960  1.00  0.310
+ae   0.302  0.31  1.000
+method                           raw         pca          ae
+dims                         40.0000     22.0000     22.0000
+silhouette_common             0.0672      0.0669      0.0459
+davies_bouldin_common         2.8452      2.8464      3.6777
+calinski_harabasz_common  16230.8086  16210.7005  12075.3941
+silhouette_own                0.0672      0.0729      0.1359
+davies_bouldin_own            2.8452      2.7082      2.1447
+auc                           0.5718      0.5730      0.5713
+auc_ci_low                    0.5683      0.5694      0.5675
+auc_ci_high                   0.5750      0.5761      0.5745
+gini                          0.1436      0.1460      0.1426
+max_min_ratio                 2.2772      2.3697      2.4939
+top_lift                      1.2553      1.2530      1.3734
+cramers_v_target              0.0752      0.0768      0.0720
+ari_mean                      0.9640      0.9620      0.5009
+ari_sd                        0.0078      0.0097      0.1873
+ari_min                       0.9498      0.9426      0.1932
+recon_mse                        NaN      0.0244      0.0059
+fit_seconds                  12.1406      8.3484    278.7117
+fidelity_accuracy             0.6962      0.6885      0.8646
+fidelity_macro_f1             0.6940      0.6856      0.8125
+min_segment_share             0.1380      0.1377      0.0876
+Özet sıralamada önde olan model: Ham K-Means
+        silhouette_common  davies_bouldin_common  auc  ari_mean  fidelity_accuracy  mean_rank
+method                                                                                       
+raw                   1.0                    1.0  2.0       1.0                2.0        1.4
+pca                   2.0                    2.0  1.0       2.0                3.0        2.0
+ae                    3.0                    3.0  3.0       3.0                1.0        2.6
+ segment    share  default_rate     lift                                                                                     highest                                                                                   lowest
+       1 0.203554      0.096877 1.200027     Önceki kredi ort. (+0.97); Önceki başvuru sayısı (+0.92); Yıllık bureau sorgusu (+0.87)       Önceki onay oranı (-0.92); Son başvurudan beri (yıl) (-0.49); Çocuk sayısı (-0.32)
+       2 0.189808      0.061643 0.763586                  Kredi tutarı (+0.80); Kredi / gelir (+0.70); Vade (kredi / taksit) (+0.69)   Önceki başvuru sayısı (-0.59); Yıllık bureau sorgusu (-0.55); Önceki ret oranı (-0.43)
+       3 0.169454      0.084093 1.041672         Bureau aktif borç (+0.42); Borç / kredi (bureau) (+0.42); Aktif kredi oranı (+0.38)                              Kredi tutarı (-1.13); Taksit (-1.05); Kredi / gelir (-0.89)
+       4 0.148190      0.101339 1.255296                Dış skor minimumu (+0.24); Taksit / gelir (+0.16); Önceki onay oranı (+0.11) Bureau toplam kredi (-2.26); Bureau kredi sayısı (-1.70); Kredi tipi çeşitliliği (-1.70)
+       5 0.150970      0.044502 0.551252 Son krediden beri (yıl) (+1.44); Ort. kredi yaşı (yıl) (+1.03); Dış skor ortalaması (+0.64)         Aktif kredi oranı (-1.12); Bureau aktif borç (-1.09); Aktif kredi sayısı (-0.98)
+       6 0.138024      0.096527 1.195697                   Çocuk sayısı (+1.71); Hane büyüklüğü (+1.60); Bureau toplam kredi (+0.39)           Kişi başı gelir (-1.02); Yaş (-0.67); Kayıt değişikliğinden beri (yıl) (-0.42)
+                           raw       pca         ae
+overall_female_share    0.6584    0.6584     0.6584
+chi2                  656.6104  745.4292  1241.3317
+chi2_p                  0.0000    0.0000     0.0000
+cramers_v               0.0462    0.0492     0.0635
+max_abs_deviation       0.0347    0.0367     0.0465
+
+Bitti: 9031 sn  ·  çıktılar: /Users/mervegulmemis/Desktop/Bitirme Projesi/outputs
+EXIT 0
