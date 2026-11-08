@@ -1,0 +1,3 @@
+home_credit_segmentation.ipynb: 57 hücre (29 kod) yazıldı.
+home_credit_segmentation.ipynb: çalıştırıldı ve çıktılarıyla kaydedildi.
+exit=0
