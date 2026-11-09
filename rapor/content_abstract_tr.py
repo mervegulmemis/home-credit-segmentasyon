@@ -1,0 +1,145 @@
+"""Abstract'ın (İngilizce, kılavuz gereği 5–10 sayfa) Türkçe karşılığı — yalnızca kontrol içindir, rapora girmez.
+
+Paragraflar content_front.ABSTRACT ile birebir aynı sıradadır.
+"""
+
+ABSTRACT_TR = {
+    "blocks": [
+        ("h", "Giriş ve amaç"),
+        ("p", "Tüketici finansmanı kuruluşları büyük ve heterojen müşteri kitlelerine hizmet verir. Müşterileri kendi "
+              "içinde benzer, birbirinden ise belirgin biçimde farklı az sayıda segmente ayırmak; kredi verenlerin "
+              "ürün tasarlamasına, kredi politikası belirlemesine, tahsilat stratejilerini düzenlemesine ve "
+              "müşterilerle hedefli iletişim kurmasına yardımcı olur. Kredi portföylerinde segmentasyon genellikle "
+              "gelir aralıkları veya ürün türleri gibi basit iş kurallarıyla yapılır. Veriye dayalı segmentasyon bu "
+              "kuralların kaçırdığı grupları bulabilir, ancak sonucu büyük ölçüde kümeleme için kullanılan temsile "
+              "bağlıdır. Müşteri verisi yüksek boyutludur ve birbiriyle ilişkili birkaç tablodan gelir; doğrusal "
+              "veya doğrusal olmayan bir boyut indirgeme adımının "
+              "segmentleri iyileştirip iyileştirmediği ya da yalnızca değiştirip değiştirmediği açık değildir. "
+              "Denetimsiz segmentlerin bir doğru cevabı olmadığından karşılaştırmanın önceden tanımlanmış ve tekrar "
+              "üretilebilir ölçütlere dayanması gerekir."),
+        ("p", "Bu dönem projesi bu soruları Home Credit Default Risk veri seti üzerinde ele almaktadır. Amaç, "
+              "müşterileri temerrüt etiketi kullanmadan gruplara ayırmak ve her grubun profilini ve risk düzeyini "
+              "yorumlamaktır. Temel karşılaştırma, aynı küme sayısını kullanan üç model arasındadır: boyut indirgeme "
+              "yapılmadan ön işlenmiş özellikler üzerinde K-Means (taban model), temel bileşenler üzerinde K-Means "
+              "(PCA + K-Means) ve bir Autoencoder'ın gizli kodu üzerinde K-Means (AE + K-Means). Danışmanın önerisi "
+              "doğrultusunda PCA ve Autoencoder tam olarak aynı boyutta karşılaştırılmış, boyut indirgemesiz bir "
+              "taban model eklenmiş ve kümeler için risk ayrıştırmasının (AUC) ve kararlılığın (ARI) nasıl ölçüldüğü "
+              "açıkça tanımlanmıştır. Çalışma, veriyi daha iyi yeniden oluşturan bir temsilin daha iyi müşteri "
+              "segmentleri de verip vermediğini sormaktadır."),
+        ("h", "Veri ve özellikler"),
+        ("p", "Veri setinin üç tablosu kullanılmış ve müşteri kimliğiyle birbirine bağlanmıştır: 307.511 kredi "
+              "başvurusu içeren başvuru tablosu, başvuru sahiplerinin diğer kurumlardaki 1.716.428 kredisini içeren "
+              "kredi bürosu tablosu ve Home Credit'e yapılmış 1.670.214 önceki başvuruyu içeren önceki başvurular "
+              "tablosu. Başvuru tablosundaki temerrüt oranı yüzde 8,07'dir. Temerrüt etiketi kümelemede, özellik "
+              "seçiminde, boyutun, ağ mimarisinin ya da küme sayısının seçiminde hiçbir zaman kullanılmamış; "
+              "yalnızca tamamlanmış segmentlerin doğrulanmasında kullanılmıştır. Cinsiyet de bir özellik değildir; "
+              "yalnızca segmentlerin cinsiyet bileşimini denetlemek için kullanılmıştır."),
+        ("p", "Temizlikten sonra (örneğin emeklileri işaretleyen çalışma süresi anomalisinin, başvuru sahiplerinin "
+              "yüzde 18,0'ı, yeniden kodlanması) 45 sayısal aday özellik türetilmiştir. Bunlar arasında kredi/gelir, "
+              "taksit/gelir, kredi vadesi ve hane üyesi başına gelir gibi oranlar; yaş, çalışma süresi ve hane "
+              "yapısı; bölgesel göstergeler ve dış kredi skorları; kredi bürosu ve önceki başvuru tablolarının "
+              "müşteri düzeyindeki toplulaştırmaları (ör. aktif kredi sayısı, toplam aktif borç, kredi kartı payı, "
+              "önceki başvuruların onay ve ret oranları ve son krediden bu yana geçen süre) yer almaktadır. Eğitim, "
+              "gelir tipi ve konut gibi kategorik değişkenler segmentleri betimleyen ancak biçimlendirmeyen pasif "
+              "değişkenler olarak tutulmuştur. Özellikler etiket kullanılmadan seçilmiştir: yüzde 50'den fazla "
+              "eksik değeri olan ya da tek bir değeri müşterilerin yüzde 95'inden fazlasını kapsayan adaylar "
+              "elenmiş, mutlak Spearman korelasyonu 0,90'ın üzerindeki çiftlerde önceliği düşük olan özellik "
+              "atılmıştır. Kırk aktif özellik kalmıştır."),
+        ("p", "Ön işleme medyanla doldurma, güçlü biçimde çarpık ve negatif olmayan özelliklere logaritmik dönüşüm, "
+              "standartlaştırma ve artı/eksi beş standart sapmada kırpmadan oluşmuştur. Özelliklerin yaklaşık yarısı "
+              "iki geçmiş tablosundan geldiği ve her tablonun kendi içinde güçlü biçimde ilişkili olduğu için, "
+              "ağırlıksız bir analizde kredi geçmişi uzaklıklara hâkim olmuştur. Bu nedenle çoklu faktör "
+              "analizinden blok ağırlıklandırma uygulanmıştır: her tablonun özellikleri o tablonun en büyük "
+              "özdeğerinin kareköküne bölünmüş, böylece her tablo müşteriler arasındaki uzaklığa eşit katkı "
+              "vermiştir."),
+        ("h", "Yöntem"),
+        ("p", "Ortak boyut, varyansın en az yüzde 90'ını açıklayan en küçük temel bileşen sayısı olarak seçilmiş; bu "
+              "da d = 22 bileşen ve yüzde 91,1 açıklanan varyans vermiştir. Autoencoder aynı darboğaz boyutuyla "
+              "kurulmuştur. Simetrik mimarisi üç aday arasından yalnızca doğrulama yeniden oluşturma hatasına göre "
+              "seçilmiştir; seçilen ağ 40 girdiyi 128 ve 64 birimlik katmanlardan geçirerek 22 boyutlu bir koda "
+              "eşler ve geri döndürür; hiperbolik tanjant aktivasyonları, Adam optimizasyonu ve erken durdurma "
+              "kullanılmıştır. Kontrol olarak doğrusal bir Autoencoder da eğitilmiştir; kurama göre bunun en iyi "
+              "çözümü temel bileşen alt uzayıdır, dolayısıyla PCA hatasıyla eşleşmesi uygulamayı doğrular. PCA ile "
+              "Autoencoder'ların klasik karşılaştırmasını tablo biçimindeki kredi verisinde tekrarlamak için 2 ile "
+              "22 arasındaki boyutlarda test yeniden oluşturma hataları da hesaplanmıştır."),
+        ("p", "Küme sayısı üç temsil için birlikte seçilmiştir: k 2'den 12'ye taranmış; küme içi kareler toplamının "
+              "dirsek noktası (otomatik olarak belirlenen), Silhouette katsayısı ve Davies–Bouldin indeksi "
+              "incelenmiştir. Arama, iş kullanımı için yönetilebilir bir sayı olan üç ile sekiz segment arasıyla "
+              "sınırlandırılmış ve her segmentin müşterilerin en az yüzde ikisini içermesi istenmiştir. Dirsek "
+              "yöntemi üç uzayda da bağımsız olarak k = 6'yı seçmiş, aynı değer izin verilen aralıkta iç "
+              "ölçütlerin en iyi ortalama sırasına da sahip olmuştur. Üç modelin segment numaraları Macar "
+              "algoritmasıyla birbirine hizalanmış; böylece bir segment numarası her modelde en çok örtüşen grubu "
+              "göstermiştir."),
+        ("p", "Modeller onları eşit koşullara yerleştiren ölçütlerle değerlendirilmiştir. İç geçerlilik ortak ön "
+              "işlenmiş uzayda ölçülmüştür; çünkü her modelin kendi uzayında hesaplanan Silhouette değerleri "
+              "karşılaştırılamaz. Risk ayrıştırması segment temelli bir AUC ile ölçülmüştür: her müşteriye "
+              "segmentinin temerrüt oranı skor olarak verilir ve AUC, rastgele seçilen temerrüde düşmüş bir "
+              "müşterinin, rastgele seçilen temerrüde düşmemiş bir müşteriden daha riskli bir segmentte olma "
+              "olasılığına eşittir (eşitlikler yarım sayılır). Sızıntıyı önlemek için segment oranları beş katlı "
+              "çapraz uyumla hesaplanmıştır; böylece bir müşterinin skoru hiçbir zaman kendi etiketini kullanmaz. "
+              "Güven aralıkları ve ikili farklar 500 eşli bootstrap örneklemiyle elde edilmiş, aynı özelliklerle "
+              "gözetimli bir lojistik regresyon referans tavan olarak kullanılmıştır. Kararlılık düzeltilmiş Rand "
+              "indeksiyle ölçülmüştür: müşterilerin yüzde 20'si sabit bir değerlendirme kümesi olarak ayrılmış, "
+              "kalan müşteriler on kez iki ayrık yarıya bölünmüş, tüm hat (temsil ve K-Means) her yarıda yeniden "
+              "eğitilmiş ve elde edilen iki etiketlemenin görülmemiş değerlendirme kümesindeki uyumu kaydedilmiştir. "
+              "Ek ölçütler; test yeniden oluşturma hatası, segmentleri orijinal özelliklerle açıklayan derinliği dört "
+              "olan bir karar ağacının sadakati, modeller arası uyum ve ki-kare testi ile Cramér'in V katsayısına "
+              "dayalı bir cinsiyet denetimidir."),
+        ("h", "Bulgular"),
+        ("p", "Doğrusal olmayan Autoencoder veriyi her boyutta PCA'dan daha iyi yeniden oluşturmuş ve avantaj boyutla "
+              "birlikte büyümüştür: iki boyutta yüzde 25, 22 boyutta yüzde 76 daha düşük hata. Doğrusal Autoencoder "
+              "her boyutta PCA ile eşleşmiştir; bu hem uygulamayı hem de kuramsal sonucu doğrulamaktadır. Doğrusal "
+              "olmayan kodlayıcıların aynı boyutta daha fazla bilgi koruduğu yönündeki temel iddia bu veri setinde "
+              "de tekrarlanmıştır."),
+        ("p", "Ancak daha iyi yeniden oluşturma daha iyi segmentler üretmemiştir. Ortak uzayda taban model ve PCA "
+              "segmentasyonları aynı Silhouette (0,067) ve Davies–Bouldin (2,85) değerlerine sahipken, Autoencoder "
+              "segmentasyonu açıkça daha zayıftır (0,046 ve 3,68). Autoencoder kendi gizli uzayında en iyi "
+              "görünmüştür (Silhouette 0,136); yani her modelin kendi uzayında hesaplanan ölçütler ters bir sonuca "
+              "götürürdü. Risk AUC'si üç model için pratikte aynıdır: taban model "
+              "0,572, PCA 0,573 ve Autoencoder 0,571. PCA ile taban model arasındaki fark istatistiksel olarak "
+              "saptanabilir ancak büyüklük olarak önemsizdir; Autoencoder'ı içeren farklar anlamlı değildir. "
+              "Segmentler gözetimli referans modelin (AUC 0,743) ayırt etme gücünün yaklaşık yüzde 30'unu "
+              "yakalamıştır. Etiketi hiç görmeyen bir yöntem için bu makul bir paydır, ancak segmentler bir skor "
+              "kartının yerini tutamaz. Autoencoder en riskli grubu biraz daha keskin ayırmıştır (kaldıraç "
+              "1,37'ye karşı yaklaşık 1,25)."),
+        ("p", "Modeller en çok kararlılıkta ayrışmıştır. Taban model ve PCA modelleri son derece kararlıdır; "
+              "ayrık yarılarda eğitilen modeller arasında ortalama ARI değerleri 0,964 ve 0,962'dir. Autoencoder "
+              "modeli ise ortalama yalnızca 0,501'e ulaşmış ve tekrarlar arasında 0,19 ile 0,77 arasında "
+              "değişmiştir. Dolayısıyla benzer veriyle eğitilen iki Autoencoder aynı müşterileri oldukça farklı "
+              "bölebilmektedir. Taban model ve PCA segmentasyonları birbirine neredeyse özdeştir (ARI 0,96); çünkü 22 "
+              "bileşen varyansın yüzde 91'ini korur ve K-Means uzaklıkları neredeyse hiç değişmez. Autoencoder ise "
+              "farklı bir bölümleme üretmiştir (diğer ikisiyle ARI yaklaşık 0,30). Öte yandan Autoencoder "
+              "segmentlerini basit kurallarla anlatmak daha kolaydır: derinliği dört olan bir karar ağacı onları "
+              "yüzde 86,5 doğrulukla yeniden üretirken diğer modellerde bu oran yaklaşık yüzde 69'dur."),
+        ("p", "Taban modelin altı segmenti temerrüt riskini 2,3 kat ayırmaktadır: en güvenli segmentte yüzde 4,5, en "
+              "riskli segmentte yüzde 10,1. En riskli grup kredi bürosu kaydı olmayan müşterilerden, en güvenli grup "
+              "ise önceki kredilerini kapatmış ve en yüksek dış skorlara sahip daha yaşlı müşterilerden oluşur. Diğer "
+              "segmentler çok başvuru yapan ve onay oranı düşük yoğun kredi arayanları, büyük ve uzun vadeli kredisi "
+              "olan temiz geçmişli müşterileri, küçük kredili ve düşük gelirli müşterileri ve kişi başı geliri düşük "
+              "genç, kalabalık aileleri tanımlar. Pasif kategorik değişkenler segmentler arasında çok az farklıdır; "
+              "dolayısıyla segmentasyon demografiden çok finansal davranışı ve kredi geçmişini yansıtır. Kadınların "
+              "payı segmentler arasında yüzde 62 ile 69 arasında değişmiştir; ki-kare testleri çok büyük örneklem "
+              "nedeniyle anlamlıdır, ancak Cramér'in V katsayısı tüm modellerde 0,07'nin altında kalmıştır; bu da "
+              "ihmal edilebilir bir ilişkiye işaret eder."),
+        ("h", "Tartışma ve sonuç"),
+        ("p", "Çalışma, bu kredi veri setinde veriyi daha iyi sıkıştıran bir temsilin kendiliğinden daha iyi "
+              "müşteri segmentleri vermediğini göstermektedir. Autoencoder girdisini yeniden oluşturmak için "
+              "eğitilir; kümeleri sıkışık veya tekrar üretilebilir kılmak için değil. Rastgele bir başlangıçtan "
+              "yapılan dışbükey olmayan eğitimi farklı fakat eşit derecede iyi gizli uzaylara yol açabilir ve "
+              "K-Means bu değişkenliği devralır. Bu gözlem, kodlayıcıyı yeniden oluşturma amacı yerine kümeleme "
+              "amacıyla ince ayarlayan derin gömülü kümelemenin gerekçesiyle uyumludur. PCA ise tek bir çözüme "
+              "sahiptir ve 22 bileşende taban modelin segmentlerini pratikte değiştirmez; buradaki yararı içerikten "
+              "çok hesaplamayla ilgilidir. Segmentleri düzenli olarak yeniden hesaplayan bir kredi kuruluşu için "
+              "kararlılık belirleyici bir özelliktir; çünkü müşteriler yalnızca model yeniden eğitildiği için "
+              "segment değiştirmemelidir."),
+        ("p", "Bu nedenle önerilen model altı segmentli taban K-Means ya da eşdeğer olarak PCA + K-Means'tir. Başlıca "
+              "sınırlılıklar şunlardır: Silhouette değerleri düşüktür, bu da keskin biçimde ayrılmış doğal gruplar "
+              "yerine sürekli bir müşteri uzayına işaret eder; Autoencoder genel amaçlı bir kütüphaneyle en fazla "
+              "100.000 satır ve 200 epokla eğitilmiştir; mevcut tabloların yalnızca üçü kullanılmıştır; küme sayısı "
+              "kısmen bir iş tercihini yansıtır ve blok ağırlıklandırma, duyarlılığı henüz incelenmemiş bir tasarım "
+              "kararıdır. Gelecek çalışmalar ağırlıksız sürümü, farklı küme sayılarını, Autoencoder topluluklarını, "
+              "kümeleme odaklı derin modelleri ve veri setinin ödeme davranışı tablolarını inceleyebilir."),
+    ],
+    "keywords": "müşteri segmentasyonu, K-Means, temel bileşenler analizi, autoencoder, küme kararlılığı, "
+                "kredi riski",
+}
