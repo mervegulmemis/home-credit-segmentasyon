@@ -1,0 +1,34 @@
+|--- Büro toplam kredi <= 2.25
+|   |--- Hane büyüklüğü <= 4.50
+|   |   |--- Ort. kredi yaşı (yıl) <= 3.48
+|   |   |   |--- Kredi kartı payı <= 0.43
+|   |   |   |   |--- class: S4
+|   |   |   |--- Kredi kartı payı >  0.43
+|   |   |   |   |--- class: S4
+|   |   |--- Ort. kredi yaşı (yıl) >  3.48
+|   |   |   |--- class: S5
+|   |--- Hane büyüklüğü >  4.50
+|   |   |--- class: S6
+|--- Büro toplam kredi >  2.25
+|   |--- Aktif kredi sayısı <= 0.50
+|   |   |--- Ort. kredi yaşı (yıl) <= 2.17
+|   |   |   |--- Çocuk sayısı <= 1.50
+|   |   |   |   |--- class: S5
+|   |   |   |--- Çocuk sayısı >  1.50
+|   |   |   |   |--- class: S6
+|   |   |--- Ort. kredi yaşı (yıl) >  2.17
+|   |   |   |--- Hane büyüklüğü <= 3.50
+|   |   |   |   |--- class: S5
+|   |   |   |--- Hane büyüklüğü >  3.50
+|   |   |   |   |--- class: S6
+|   |--- Aktif kredi sayısı >  0.50
+|   |   |--- Kredi tutarı <= 392332.50
+|   |   |   |--- Hane büyüklüğü <= 2.50
+|   |   |   |   |--- class: S3
+|   |   |   |--- Hane büyüklüğü >  2.50
+|   |   |   |   |--- class: S6
+|   |   |--- Kredi tutarı >  392332.50
+|   |   |   |--- Önceki onay oranı <= 0.79
+|   |   |   |   |--- class: S1
+|   |   |   |--- Önceki onay oranı >  0.79
+|   |   |   |   |--- class: S2

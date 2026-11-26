@@ -1,0 +1,25 @@
+|--- Kredi tipi çeşitliliği <= 0.50
+|   |--- class: S4
+|--- Kredi tipi çeşitliliği >  0.50
+|   |--- Kredi kartı payı <= 0.01
+|   |   |--- Bölge puanı (1–3) <= 1.50
+|   |   |   |--- Bölge nüfus yoğunluğu <= 0.02
+|   |   |   |   |--- class: S3
+|   |   |   |--- Bölge nüfus yoğunluğu >  0.02
+|   |   |   |   |--- class: S3
+|   |   |--- Bölge puanı (1–3) >  1.50
+|   |   |   |--- Kredi tipi çeşitliliği <= 1.50
+|   |   |   |   |--- class: S5
+|   |   |   |--- Kredi tipi çeşitliliği >  1.50
+|   |   |   |   |--- class: S2
+|   |--- Kredi kartı payı >  0.01
+|   |   |--- Önceki ret oranı <= 0.02
+|   |   |   |--- Hane büyüklüğü <= 2.50
+|   |   |   |   |--- class: S2
+|   |   |   |--- Hane büyüklüğü >  2.50
+|   |   |   |   |--- class: S6
+|   |   |--- Önceki ret oranı >  0.02
+|   |   |   |--- Hane büyüklüğü <= 2.50
+|   |   |   |   |--- class: S1
+|   |   |   |--- Hane büyüklüğü >  2.50
+|   |   |   |   |--- class: S6
