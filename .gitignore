@@ -1,0 +1,25 @@
+# sistem / geçici
+.DS_Store
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+~$*
+
+# veri ve büyük ara dosyalar (hc_pipeline.py çalışınca oluşur; ham veri Kaggle kuralları gereği paylaşılmaz)
+outputs/cache/
+outputs_test/
+outputs/customer_segments.csv
+outputs/segmentation_model.joblib
+
+# üçüncü taraf belgeler (enstitü kılavuzu, Turnitin raporu)
+donemprojesi-*.pdf
+donemprojesikapak-*.pdf
+tezsiz projesi.pdf
+
+# eski taslaklar ve çalışma notları (raporun son hâli teslim/ içinde)
+rapor/Donem_Projesi_Raporu.docx
+rapor/Donem_Projesi_Raporu_*.pdf
+rapor/Abstract_Turkce_Karsiligi.docx
+rapor/Proje_Ozeti_Calisma_Notu.docx
+rapor/Uzun_Abstract_yedek.txt
+rapor/Sekil_5_2_once_sonra.png
